@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+:root { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #f5f1e9; background: #08090b; font-synthesis: none; text-rendering: optimizeLegibility; }
+* { box-sizing: border-box; } html, body, #root { min-width: 320px; min-height: 100%; margin: 0; } body { min-height: 100dvh; overflow-x: hidden; background: #08090b; } button, input { font: inherit; } button { -webkit-tap-highlight-color: transparent; }
+.experience-shell, .scene-layer { min-height: 100dvh; width: 100%; }
+.vault-scene { --warm: #dfb36d; position: relative; isolation: isolate; display: grid; min-height: 100dvh; overflow: hidden; padding: clamp(24px, 5vw, 52px) 18px 26px; background: radial-gradient(circle at 50% 38%, rgba(113,79,34,.12), transparent 31rem), radial-gradient(circle at 50% 100%, rgba(202,154,80,.05), transparent 30rem), #090a0c; }
+.vault-scene::before { position: absolute; inset: 0; z-index: -1; content: ""; pointer-events: none; opacity: .4; background-image: radial-gradient(rgba(255,255,255,.34) .55px, transparent .7px); background-size: 6px 6px; mask-image: linear-gradient(to bottom, black, transparent 72%); }
+.scene-copy { text-align: center; align-self: start; }.eyebrow { margin: 0 0 9px; color: rgba(223,179,109,.85); font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }.scene-copy h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(28px,8vw,44px); font-weight: 400; letter-spacing: -.035em; line-height: 1; }.scene-copy p:last-child { margin: 12px auto 0; max-width: 29ch; color: rgba(238,235,227,.55); font-size: 13px; line-height: 1.55; }
+.vault-stage { align-self: center; display: grid; justify-items: center; width: 100%; padding: 18px 0; perspective: 1100px; }.vault-wrap { width: min(88vw,382px); transform: scale(var(--vault-scale,1)); transform-origin: center; }.vault { position: relative; width: 100%; aspect-ratio: .98 / 1; border: 1px solid rgba(255,255,255,.17); border-radius: 24px; transform-style: preserve-3d; overflow: visible; background: linear-gradient(133deg,#51555a 0%,#26292d 28%,#101215 76%,#292c2e 100%); box-shadow: 0 38px 70px rgba(0,0,0,.58),inset 1px 1px 1px rgba(255,255,255,.19),inset -2px -3px 5px rgba(0,0,0,.65); }.vault::before { position: absolute; content:""; inset:10px; border:1px solid rgba(255,255,255,.14); border-radius:17px; pointer-events:none; }.vault::after { position:absolute; content:""; inset:0; border-radius:inherit; pointer-events:none; background:linear-gradient(115deg,rgba(255,255,255,.1),transparent 22%,transparent 68%,rgba(0,0,0,.45)); }.vault-face { position:absolute; z-index:1; inset:25px; border-radius:15px; background:#111315; box-shadow:inset 0 0 0 2px #52545a,inset 0 0 0 4px #1b1d20,0 4px 7px rgba(0,0,0,.3); }.vault-face::before { position:absolute; inset:8px; content:""; border-radius:9px; border:1px solid rgba(255,255,255,.07); pointer-events:none; }.vault-door { position:absolute; z-index:4; inset:26px; overflow:hidden; transform-origin:left center; transform-style:preserve-3d; border:1px solid rgba(255,255,255,.18); border-radius:14px; background:linear-gradient(138deg,#4a4e51,#1d2022 44%,#343638); box-shadow:10px 10px 13px rgba(0,0,0,.5),inset 1px 1px 1px rgba(255,255,255,.16),inset -3px -5px 6px rgba(0,0,0,.55); }.vault-door::before { position:absolute; content:""; inset:11px; border:1px solid rgba(246,225,185,.11); border-radius:8px; }.vault-door::after { position:absolute; content:""; width:65%; height:170%; top:-35%; left:-57%; transform:rotate(23deg); background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent); }.vault-core-light { position:absolute; z-index:2; inset:27px; opacity:0; border-radius:13px; background:radial-gradient(circle at 55% 43%,#ffe9b1,#c79239 14%,rgba(109,68,23,.58) 38%,transparent 72%); filter:blur(5px); }
+.door-hinge { position:absolute; left:9px; width:7px; height:22%; border-radius:4px; background:linear-gradient(90deg,#101112,#85878a,#242526); box-shadow:0 1px 2px #000; }.door-hinge--top{top:16%;}.door-hinge--bottom{bottom:16%;}.vault-plate{position:absolute;display:grid;place-items:center;width:45%;aspect-ratio:1;top:18%;left:10%;border-radius:50%;border:2px solid #6f7274;background:radial-gradient(circle at 35% 29%,#85898a,#3a3d3f 45%,#17191b 72%);box-shadow:inset 2px 2px 2px rgba(255,255,255,.17),0 4px 7px #08090a;}.vault-plate::before{content:"";width:78%;height:78%;border:1px solid rgba(230,222,202,.34);border-radius:inherit;}.vault-handle{position:absolute;z-index:1;width:18%;height:8%;border:1px solid #989a98;border-radius:7px;background:linear-gradient(#d8d3c6,#5a5c5c 45%,#1e2020);box-shadow:0 2px 3px #090a0b;}.vault-handle--vertical{top:15%;left:41%;transform-origin:50% 265%;}.vault-handle--horizontal{left:46%;top:45%;transform-origin:-80% 50%;}.bolt{position:absolute;z-index:2;left:48%;width:29%;height:5px;border-radius:3px;background:linear-gradient(90deg,#aaaca9,#3b3d3d);box-shadow:0 1px 2px #000;}.bolt--top{top:19%;}.bolt--bottom{bottom:19%;}.bolt-cap{position:absolute;z-index:3;left:43%;width:14%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3e6c8,#807d75 26%,#292a2a 67%);box-shadow:0 1px 2px #000;}.bolt-cap--top{top:17%;}.bolt-cap--bottom{bottom:17%;}
+.vault-panel{position:absolute;z-index:4;right:10%;bottom:11%;width:47%;}.vault-display{min-height:34px;display:flex;align-items:center;justify-content:center;padding:5px 8px;border:1px solid #675832;border-radius:4px;background:#11140e;box-shadow:inset 0 0 10px rgba(0,0,0,.9),0 2px 3px #080808;color:#f0cf86;font-family:"Courier New",monospace;font-size:clamp(13px,3.9vw,17px);font-weight:700;letter-spacing:.2em;text-shadow:0 0 9px rgba(240,207,134,.5);}.vault-display[data-status="invalid"]{color:#e78a7d;border-color:#864d44;}.vault-display[data-status="validating"]{color:#f0d691;}.vault-display[data-status="unlocked"]{color:#fff0bc;}.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:8px;}.keypad-button{display:grid;min-height:34px;place-items:center;padding:0;cursor:pointer;border:1px solid #606165;border-radius:5px;background:linear-gradient(#55585a,#2b2d2f);color:#e5e0d5;font-size:12px;font-weight:650;box-shadow:inset 0 1px rgba(255,255,255,.13),0 2px 2px rgba(0,0,0,.5);transition:border-color .2s,color .2s;}.keypad-button:hover,.keypad-button:focus-visible{border-color:var(--warm);color:#fff2d2;outline:none;}.keypad-button:active{transform:translateY(1px);box-shadow:inset 0 2px 3px #161719;}.keypad-button:disabled{cursor:default;opacity:.46;}.keypad-button--action{color:#dfbf83;font-size:10px;letter-spacing:.04em;}.keypad-button--confirm{background:linear-gradient(#786742,#393225);}
+.vault-status{min-height:22px;align-self:end;margin:0;color:rgba(233,229,217,.45);font-size:12px;letter-spacing:.015em;text-align:center;}.vault-status strong{color:#e4bd74;font-weight:500;}.vault-scene-footer{display:flex;align-items:center;justify-content:space-between;align-self:end;color:rgba(232,229,220,.35);font-size:10px;letter-spacing:.12em;text-transform:uppercase;}.vault-scene-footer span:last-child{color:rgba(223,179,109,.7);}
+.memory-scene{position:relative;display:grid;min-height:100dvh;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 52%,#132036,#0a0d15 42%,#050608 100%);text-align:center;}.memory-stars{position:absolute;inset:0;background-image:radial-gradient(#f7e8c8 .75px,transparent 1px),radial-gradient(#aebdd4 .55px,transparent .9px);background-position:5px 11px,31px 34px;background-size:43px 43px,71px 71px;opacity:.55;}.memory-copy{position:relative;}.memory-copy p{margin:0 0 13px;color:#e8bf78;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;}.memory-copy h2{margin:0;font-family:Georgia,serif;font-size:clamp(40px,12vw,70px);font-weight:400;letter-spacing:-.045em;}.memory-copy span{display:block;margin-top:15px;color:rgba(241,241,237,.52);font-size:13px;}@media (min-width:700px){.vault-scene{padding-block:45px 30px;}.vault-wrap{width:382px;}.scene-copy p:last-child{font-size:14px;}.keypad-button{min-height:36px;}}@media (max-height:700px){.vault-scene{padding-top:18px;}.scene-copy h1{font-size:28px;}.scene-copy p:last-child{margin-top:7px;}.vault-stage{padding:9px 0;}.vault-wrap{width:min(75vw,315px);}.vault-scene-footer{display:none;}}@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;}}
+
+/* R1 vault refinements: the object stays deliberately compact and physical. */
+.vault-scene { background: radial-gradient(ellipse at 50% 48%, rgba(173, 129, 64, .1), transparent 28rem), #08090b; }
+.vault-scene::before { opacity: .14; background-image: radial-gradient(rgba(255,255,255,.25) .45px, transparent .65px); }
+.vault-stage { perspective: 1250px; }
+.vault-wrap { width: clamp(280px, 81vw, 344px); }
+.vault-wrap[data-state="invalid"] { animation: vault-error .42s ease-in-out; }
+.vault { aspect-ratio: 1.08 / 1; border-radius: 21px; background: linear-gradient(140deg, #5a5d5f 0%, #2e3032 12%, #151719 58%, #303234 100%); box-shadow: 0 30px 58px rgba(0,0,0,.62), 0 8px 12px rgba(0,0,0,.45), inset 1px 1px 1px rgba(255,255,255,.22), inset -3px -4px 7px rgba(0,0,0,.7); }
+.vault::before { inset: 8px; border-color: rgba(234,223,195,.17); border-radius: 15px; box-shadow: inset 0 0 0 3px rgba(0,0,0,.14); }
+.vault::after { background: linear-gradient(112deg, rgba(255,255,255,.12), transparent 18%, transparent 77%, rgba(0,0,0,.48)); }
+.vault-face { inset: 19px; border-radius: 13px; background: linear-gradient(135deg, #0a0c0d, #222527 60%, #0a0b0c); box-shadow: inset 0 0 0 2px #55585a, inset 0 0 0 4px #151719, inset 0 0 17px rgba(0,0,0,.9), 0 3px 5px rgba(0,0,0,.35); }
+.vault-face::before { inset: 7px; border-color: rgba(244,230,198,.12); }
+.vault-cavity { position: absolute; inset: 12px; overflow: hidden; border: 1px solid #040506; border-radius: 8px; background: radial-gradient(ellipse at 64% 50%, #3b2914 0%, #0c0c0b 27%, #030404 75%); box-shadow: inset 0 0 18px #000, inset 0 0 0 5px rgba(108,80,41,.16); }
+.vault-cavity-back { position: absolute; inset: 15% 12%; border-radius: 6px; background: linear-gradient(125deg, rgba(90,65,34,.14), transparent 35%, rgba(0,0,0,.6)); box-shadow: inset 0 0 13px #000; }
+.vault-cavity-glow { position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse at 64% 46%, rgba(255,223,161,.42), rgba(176,112,40,.16) 22%, transparent 55%); }
+.vault-core-light { z-index: 3; inset: 21px; border-radius: 10px; background: radial-gradient(ellipse at 61% 45%, rgba(255,235,188,.63), rgba(199,137,55,.21) 18%, transparent 51%); filter: blur(7px); }
+.vault-door { inset: 20px; border-radius: 12px; border-color: rgba(249,239,214,.2); background: linear-gradient(140deg, #56595a 0%, #2b2e2f 30%, #191b1d 73%, #3e4041 100%); box-shadow: 11px 11px 15px rgba(0,0,0,.57), inset 2px 2px 2px rgba(255,255,255,.17), inset -4px -5px 7px rgba(0,0,0,.61); will-change: transform; }
+.vault-door::before { inset: 9px; border-color: rgba(246,225,185,.15); box-shadow: inset 0 0 0 2px rgba(0,0,0,.2); }
+.vault-door::after { width: 48%; left: -43%; opacity: .6; }
+.vault-door-thickness { position: absolute; top: 4px; right: -9px; bottom: 5px; width: 10px; transform: rotateY(83deg); transform-origin: left; border-radius: 0 4px 4px 0; background: linear-gradient(90deg, #080909, #56595a 48%, #111214); box-shadow: 3px 0 6px rgba(0,0,0,.72); }
+.door-hinge { left: 7px; width: 8px; height: 20%; background: linear-gradient(90deg, #090a0a, #96938a 45%, #242627); }.door-hinge--top { top: 14%; }.door-hinge--bottom { bottom: 14%; }
+.vault-plate { width: 36%; top: 23%; left: 11%; border: 2px solid #85827a; background: radial-gradient(circle at 34% 28%, #9b9b94, #4b4d4c 40%, #151718 73%); box-shadow: inset 2px 2px 2px rgba(255,255,255,.2), inset -3px -3px 4px rgba(0,0,0,.55), 0 5px 8px #070808; }.vault-plate::before { border-color: rgba(244,230,195,.32); box-shadow: inset 0 0 0 4px rgba(0,0,0,.18); }
+.vault-handle { background: linear-gradient(#ded7c9, #777873 39%, #292b2b 69%, #111213); box-shadow: inset 0 1px rgba(255,255,255,.45), 0 3px 4px rgba(0,0,0,.75); }.vault-handle--vertical { width: 17%; height: 8%; left: 41.5%; }.vault-handle--horizontal { width: 17%; height: 8%; left: 47%; top: 45%; }
+.bolt { left: 43%; width: 25%; height: 6px; background: linear-gradient(90deg, #c4beb0, #5e605e 43%, #1f2020); }.bolt--top { top: 17%; }.bolt--bottom { bottom: 17%; }.bolt-cap { left: 39%; width: 14%; background: radial-gradient(circle at 35% 30%, #f3e6c8, #8c8a83 25%, #2b2c2b 65%); }.bolt-cap--top { top: 14.5%; }.bolt-cap--bottom { bottom: 14.5%; }
+.vault-panel { top: 8%; right: 8%; bottom: auto; width: 51%; padding: 6px; border: 1px solid rgba(193,180,151,.25); border-radius: 7px; background: linear-gradient(145deg, rgba(20,22,22,.72), rgba(5,6,6,.55)); box-shadow: inset 0 1px rgba(255,255,255,.08), 0 2px 4px rgba(0,0,0,.45); }
+.vault-display-shell { position: relative; padding: 10px 9px 7px; border: 1px solid #5d5748; border-radius: 4px; background: linear-gradient(145deg, #34342e, #151613 68%); box-shadow: inset 0 1px rgba(255,255,255,.12), 0 1px 2px #070807; }
+.vault-display-caption { display: block; margin-bottom: 4px; color: rgba(224,205,162,.53); font: 700 7px/1 ui-monospace, monospace; letter-spacing: .14em; }
+.vault-display { min-height: 30px; justify-content: flex-start; padding: 5px 7px; border-color: #292e23; background: #0c100b; color: #e8c87f; font-size: clamp(12px, 3.7vw, 15px); letter-spacing: .08em; box-shadow: inset 0 0 9px rgba(0,0,0,.95), inset 0 0 0 1px rgba(183,153,89,.1); }.vault-display[data-status="unlocked"] { color: #f6d894; text-shadow: 0 0 7px rgba(240,205,128,.4); }.vault-status-indicator { position: absolute; top: 12px; right: 9px; width: 4px; height: 4px; border-radius: 50%; background: #4a4435; box-shadow: 0 0 0 1px #0d0e0d; }.vault-status-indicator[data-status="invalid"] { background: #c17266; }.vault-status-indicator[data-status="validating"] { background: #d8ad5c; }.vault-status-indicator[data-status="unlocked"] { background: #e9c477; box-shadow: 0 0 5px rgba(233,196,119,.45); }
+.keypad { gap: 4px; margin-top: 6px; }.keypad-button { min-height: 44px; border-color: #676860; border-radius: 4px; background: linear-gradient(#585a59, #383a39 48%, #292a2a); font-size: 12px; box-shadow: inset 0 1px rgba(255,255,255,.15), inset 0 -1px rgba(0,0,0,.5), 0 2px 2px rgba(0,0,0,.58); }.keypad-button:active { transform: translateY(1px); filter: brightness(.9); box-shadow: inset 0 2px 3px #151616, 0 1px 1px rgba(0,0,0,.45); }.keypad-button--action { font-size: 9px; }.keypad-button--confirm { background: linear-gradient(#766540, #4c412b 52%, #30291e); }
+@keyframes vault-error { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-3px); } 56% { transform: translateX(3px); } 78% { transform: translateX(-1px); } }
+@media (min-width:700px) { .vault-wrap { width: 344px; }.vault-panel { width: 51%; }.keypad-button { min-height: 44px; } }
+@media (max-height:700px) { .vault-wrap { width: clamp(300px, 81vw, 306px); }.vault-face { inset: 12px; }.vault-door { inset: 12px; }.vault-core-light { inset: 13px; }.vault-panel { top: 1%; }.keypad-button { min-height: 44px; }.vault-display-shell { padding: 6px 7px 5px; }.vault-display-caption { margin-bottom: 2px; }.vault-display { min-height: 26px; } }
+@media (prefers-reduced-motion:reduce) { .vault-wrap[data-state="invalid"] { animation: none; } }
+
+/* Mobile performance and browser-behaviour guardrails. */
+html { height: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body, .experience-shell, .scene-layer, .vault-scene { min-height: 100vh; min-height: 100svh; min-height: 100dvh; }
+.vault-scene { padding-top: max(clamp(24px, 5vw, 52px), env(safe-area-inset-top)); padding-right: max(18px, env(safe-area-inset-right)); padding-bottom: max(26px, env(safe-area-inset-bottom)); padding-left: max(18px, env(safe-area-inset-left)); }
+.keypad-button { touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.vault-door, .vault-core-light, .vault-wrap { will-change: auto; }
+.vault-wrap[data-state="unlocking"] .vault-door, .vault-wrap[data-state="opening"] .vault-door, .vault-wrap[data-state="opening"] .vault-core-light, .vault-wrap[data-state="opened"] { will-change: transform, opacity; }
+.vault-core-light { filter: none; }
+
+@media (hover: none) {
+  .keypad-button:hover:not(:focus-visible) { border-color: #676860; color: #e5e0d5; }
+}
+
+@media (max-width: 699px) {
+  .vault-scene::before { display: none; }
+}
+
+/* Door depth: physical front, inner face, side edge, and frame-mounted hinges. */
+.vault-stage { perspective: clamp(900px, 120vw, 1400px); }
+.vault-wrap, .vault-door-stage, .vault { transform-style: preserve-3d; }
+.vault-door-stage { position: relative; width: 100%; perspective: clamp(900px, 120vw, 1400px); perspective-origin: center center; }
+.vault-door { overflow: visible; border: 0; background: transparent; box-shadow: none; transform-origin: left center; transform-style: preserve-3d; }
+.vault-door::before, .vault-door::after { display: none; }
+.vault-door-front, .vault-door-back { position: absolute; inset: 0; border-radius: 12px; transform-style: preserve-3d; }
+.vault-door-front { z-index: 2; overflow: hidden; transform: translateZ(12px); border: 1px solid rgba(249,239,214,.2); background: linear-gradient(140deg, #56595a 0%, #2b2e2f 30%, #191b1d 73%, #3e4041 100%); box-shadow: 11px 11px 15px rgba(0,0,0,.57), inset 2px 2px 2px rgba(255,255,255,.17), inset -4px -5px 7px rgba(0,0,0,.61); backface-visibility: hidden; }
+.vault-door-front::before { position: absolute; content: ""; inset: 9px; border: 1px solid rgba(246,225,185,.15); border-radius: 8px; box-shadow: inset 0 0 0 2px rgba(0,0,0,.2); pointer-events: none; }
+.vault-door-front::after { position: absolute; content: ""; width: 48%; height: 170%; top: -35%; left: -43%; transform: rotate(23deg); opacity: .6; background: linear-gradient(90deg, transparent, rgba(255,255,255,.1), transparent); pointer-events: none; }
+.vault-door-back { z-index: 1; transform: rotateY(180deg) translateZ(12px); border: 1px solid #080909; background: linear-gradient(135deg, #2b2d2d, #111313 48%, #343535); box-shadow: inset 0 0 0 8px #171919, inset 0 0 0 10px rgba(155,129,82,.14), inset 0 0 17px rgba(0,0,0,.82); backface-visibility: hidden; }
+.vault-door-back-plate { position: absolute; inset: 19% 17%; border: 1px solid rgba(220,207,176,.18); border-radius: 7px; background: linear-gradient(145deg, rgba(81,84,82,.45), rgba(14,15,15,.25)); box-shadow: inset 0 0 0 4px rgba(0,0,0,.22), inset 0 0 10px rgba(0,0,0,.55); }
+.vault-door-back-bolt { position: absolute; left: 16%; width: 53%; height: 6px; border-radius: 4px; background: linear-gradient(90deg, #212323, #77746d 44%, #1c1d1d); box-shadow: 0 1px 2px #050606; }.vault-door-back-bolt--top { top: 21%; }.vault-door-back-bolt--bottom { bottom: 21%; }
+.vault-door-side { position: absolute; z-index: 1; top: 2px; right: -12px; width: 24px; height: calc(100% - 4px); transform: rotateY(90deg); transform-origin: left center; border-radius: 0 4px 4px 0; background: linear-gradient(90deg, #090a0a 0%, #272929 45%, #090a0a 100%); box-shadow: inset 1px 0 rgba(238,224,190,.18), 4px 0 7px rgba(0,0,0,.62); }
+.vault-door-inner-edge { position: absolute; z-index: 4; top: 9px; right: 5px; bottom: 9px; width: 4px; border-radius: 3px; background: linear-gradient(#a39a85, #171818 19%, #090a0a 78%, #6d685d); box-shadow: -1px 0 rgba(255,244,214,.12); opacity: .8; }
+.vault-hinges { position: absolute; z-index: 6; top: 0; bottom: 0; left: 25px; width: 10px; pointer-events: none; }.door-hinge { position: absolute; left: 0; width: 10px; height: 20%; border: 1px solid #151615; border-radius: 4px; background: linear-gradient(90deg, #0a0b0b, #a19d91 42%, #2a2c2b 67%, #090a0a); box-shadow: inset 1px 0 rgba(255,250,229,.26), 1px 1px 2px rgba(0,0,0,.75); }.door-hinge--top { top: 23%; }.door-hinge--bottom { bottom: 23%; }
+.vault-door-shadow { position: absolute; z-index: 2; top: 9%; bottom: 9%; left: 8px; width: 76%; opacity: .16; transform: translate3d(0, 0, 0); transform-origin: left center; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,0,.7), rgba(0,0,0,.28) 52%, transparent); }
+@media (max-height: 700px) { .vault-hinges { left: 17px; }.vault-door-front, .vault-door-back { border-radius: 9px; }.vault-door-side { right: -12px; } }
+
+/* Shared geometry: every door-facing dimension resolves from the vault frame. */
+.vault {
+  --vault-frame-inset: 19px;
+  --door-leaf-inset: 20px;
+  --door-overlap: 10px;
+  --interior-inset: calc(var(--door-leaf-inset) + var(--door-overlap));
+  --door-depth: 10px;
+  --door-half-depth: 5px;
+  --hinge-diameter: 6px;
+  --hinge-axis-x: calc(var(--door-leaf-inset) - (var(--hinge-diameter) / 2));
+}
+.vault-stage, .vault-door-stage { perspective: clamp(2200px, 260vw, 2600px); perspective-origin: 40% 50%; }
+.vault-face { inset: var(--vault-frame-inset); }
+.vault-door-frame { position: absolute; inset: calc(var(--door-leaf-inset) - var(--vault-frame-inset)); border: 1px solid rgba(224,208,174,.18); border-radius: 11px; box-shadow: inset 0 0 0 5px rgba(0,0,0,.24), inset 0 0 0 7px rgba(164,135,83,.08); pointer-events: none; }
+.vault-cavity { inset: calc(var(--interior-inset) - var(--vault-frame-inset)); }
+.vault-door { inset: var(--door-leaf-inset); transform: rotateY(0deg); }
+.vault-core-light { inset: calc(var(--interior-inset) - 1px); }
+.vault-door-front { transform: translateZ(var(--door-half-depth)); opacity: 1; filter: none; }
+.vault-door-back { transform: rotateY(180deg) translateZ(var(--door-half-depth)); }
+.vault-door-side { top: 0; right: calc(var(--door-half-depth) * -1); width: var(--door-depth); height: 100%; transform-origin: center center; border-radius: 1px; background: linear-gradient(90deg, #3b3d3d, #1b1d1d 62%, #2b2c2c); box-shadow: inset 1px 0 rgba(239,224,190,.16); }
+.vault-hinges { left: var(--hinge-axis-x); width: var(--hinge-diameter); }
+.door-hinge { width: var(--hinge-diameter); height: 18%; border-radius: 3px; }.door-hinge--top { top: 25%; }.door-hinge--bottom { bottom: 25%; }
+.vault-door-shadow { left: calc(var(--door-leaf-inset) - var(--vault-frame-inset)); width: calc(100% - (var(--door-leaf-inset) - var(--vault-frame-inset)) * 2); }
+
+@media (max-height: 700px) {
+  .vault {
+    --vault-frame-inset: 12px;
+    --door-leaf-inset: 12px;
+    --door-overlap: 9px;
+  }
+  .vault-hinges { left: var(--hinge-axis-x); }
+  .vault-door-side { right: calc(var(--door-half-depth) * -1); }
+}
+
+/* Opening transform system: layout leaf stays fixed inside a hinge-axis pivot. */
+.vault { --door-depth: 8px; --door-half-depth: 4px; }
+.vault-stage { perspective: none; }
+.vault-door-stage { perspective: 3000px; perspective-origin: 50% 50%; }
+.vault-hinge-pivot { position: absolute; z-index: 4; inset: var(--door-leaf-inset); opacity: 1; filter: none; transform: rotateY(0deg); transform-origin: 0% 50%; transform-style: preserve-3d; }
+.vault-door { position: absolute; inset: 0; z-index: auto; opacity: 1; filter: none; transform: none; transform-style: preserve-3d; }
+.vault-door-front, .vault-door-back { width: 100%; height: 100%; }
+.vault-door-side { right: calc(var(--door-half-depth) * -1); width: var(--door-depth); height: 100%; border-radius: 1px; background: linear-gradient(90deg, #3c3e3e, #202222 58%, #2c2e2e); box-shadow: none; }
+.vault-door-edge { position: absolute; z-index: 1; left: 0; width: 100%; height: var(--door-depth); border-radius: 1px; background: linear-gradient(#3a3c3c, #1d1f1f); box-shadow: none; transform-origin: center center; }
+.vault-door-edge--top { top: calc(var(--door-half-depth) * -1); transform: rotateX(90deg); }
+.vault-door-edge--bottom { bottom: calc(var(--door-half-depth) * -1); transform: rotateX(90deg); }
+.vault-wrap[data-state="unlocking"] .vault-hinge-pivot, .vault-wrap[data-state="opening"] .vault-hinge-pivot { will-change: transform; }
+.vault-wrap[data-state="unlocking"] .vault-door, .vault-wrap[data-state="opening"] .vault-door { will-change: auto; }
