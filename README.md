@@ -39,27 +39,31 @@ src/
 
 ## Architecture scene
 
-`App` quản lý scene duy nhất, không cần Router hay Redux: `VAULT → MEMORIES → CAKE → FINAL`.
+`App` dùng `useReducer` như một state machine duy nhất, không cần Router hay Redux:
+
+`INTRO → MEMORY → CONSTELLATION_REVEAL → EMPTY_STAR → CAMERA_CAPTURE → CONSTELLATION_COMPLETE → BIRTHDAY_REVEAL → CAKE_SCENE → CANDLE_BLOW → LETTER_READY → LETTER_OPEN → VOICE_MESSAGE → ENDING`.
+
+Vault cũ vẫn được giữ trong `src/components/vault` và `src/scenes/VaultScene.jsx` để có thể tái sử dụng, nhưng không còn nằm trong flow chính.
 
 Scene Vault dùng state machine `LOCKED → ENTERING → VALIDATING → UNLOCKING → OPENING → OPENED`, cùng nhánh `INVALID`. Mã và timings nằm trong `src/config/birthdayConfig.js`, hiện đặt `BIRTHDAY_CONFIG.code = "2711"` (27/11), để tránh rải logic trong component.
 
-## Hiện đã hoàn thành
+## Trải nghiệm hiện tại
 
-- Scene Vault fullscreen, tối ưu viewport mobile và desktop.
-- Két CSS layered có outer shell, inner bevel, door frame, cửa dày, bản lề, khoang trong, chốt cơ khí và tay cầm.
-- Keypad gắn trên cánh cửa, touch target 44px, có pressed state vật lý, keyboard focus và aria-label.
-- Embedded digital display hiển thị dạng `__ / __`, `CHECK`, `ERROR`, `OPEN`; sai mã chỉ rung nhẹ chiếc két rồi reset.
-- Một GSAP timeline điều phối thứ tự chốt trượt → tay cầm xoay → cửa nhả → ánh sáng khoang trong → cửa mở. Input bị khóa trọn sequence.
-- Transition sang placeholder **Memory Universe** để xác thực flow scene.
+- 7 memory stars lấy dữ liệu từ `src/config/memories.js`; ảnh, caption và tọa độ không hardcode trong component.
+- Sagittarius constellation dùng normalized coordinates và SVG line drawing responsive.
+- Missing star mở camera trước, hỗ trợ capture/retake/confirm/skip và không upload ảnh.
+- Cake, flame, microphone RMS + threshold-duration và fallback chạm để thổi.
+- Envelope có flap/paper animation; voice player có play/pause/seek và transcript đồng bộ `audio.currentTime`.
+- Cleanup MediaStream, AudioContext, requestAnimationFrame và animation lifecycle khi unmount.
+- `prefers-reduced-motion`, `100dvh`, safe-area iPhone và touch targets mobile.
 
-## Roadmap
+## Thay nội dung cá nhân
 
-1. **Phase 1** — Vault UI + keypad + unlock animation (đã có).
-2. **Phase 2** — Memory Universe: sao ảnh, tương tác ngôi sao `?`, chuyển ký ức.
-3. **Phase 3** — Birthday Cake + blow detection; chỉ xin `navigator.mediaDevices.getUserMedia()` tại Cake Scene và dùng Web Audio API để đo amplitude.
-4. **Phase 4** — Voice + synchronized text.
-5. **Phase 5** — Polish animation/audio/mobile performance.
+- Thay ảnh tại `public/memories/01.svg` đến `07.svg`, hoặc đổi paths trong `src/config/memories.js`.
+- Sửa nội dung chung trong `src/config/birthdayConfig.js`.
+- Sửa captions trong `src/config/memories.js`.
+- Sửa transcript và timestamps trong `src/config/voiceTranscript.js`.
 
 ## Audio
 
-`src/assets/audio/` đã được chuẩn bị cho keypad click, cơ cấu khóa, tiếng mở két, ambience, nhạc và voice. Không autoplay khi tải trang; audio chỉ nên bắt đầu sau tương tác người dùng.
+Đặt bản thu thật tại `public/audio/letter.mp3`. Player không autoplay; audio chỉ phát sau khi người dùng bấm **Nghe nhé**. Nếu file chưa tồn tại hoặc tải lỗi, UI chuyển sang text fallback và vẫn cho phép đi đến Ending.

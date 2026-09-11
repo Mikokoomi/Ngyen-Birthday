@@ -1,3 +1,18 @@
+export const birthdayConfig = {
+  name: 'Ngọc Yến',
+  introText: 'Có vài điều mình muốn giữ lại trên bầu trời này.',
+  missingStarText: 'Nhưng hình như vẫn còn thiếu một ngôi sao.',
+  finalStarText: 'Có lẽ ngôi sao này nên là hôm nay.',
+  cameraPrompt: 'Giữ lại khoảnh khắc này nhé?',
+  birthdayTitle: 'Chúc mừng sinh nhật',
+  cakeWishText: 'Ước một điều đi.',
+  cakeBlowText: 'Rồi thổi nến nhé.',
+  letterHint: 'Còn một thứ nữa.',
+  finalText: 'Happy Birthday, Ngọc Yến ✦',
+  voiceSource: '/audio/letter.mp3',
+}
+
+// Kept for the reusable legacy Vault scene.
 export const BIRTHDAY_CONFIG = {
   code: '2711',
   displayFormat: (value) => `${value.slice(0, 2)} / ${value.slice(2, 4)}`,
