@@ -9,7 +9,7 @@ export const birthdayConfig = {
   cakeBlowText: 'Rồi thổi nến nhé.',
   letterHint: 'Còn một thứ nữa.',
   finalText: 'Happy Birthday, Ngọc Yến ✦',
-  voiceSource: '/audio/letter.mp3',
+  voiceSource: '/audio/letter.m4a',
 }
 
 // Kept for the reusable legacy Vault scene.
