@@ -1,21 +1,21 @@
 import { Mic, Wind } from 'lucide-react'
-import { AnimatePresence, MotionConfig, motion } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Cake } from '../components/cake/Cake'
 import { birthdayConfig } from '../config/birthdayConfig'
+import { WishPaper } from '../components/letter/WishPaper'
 import { useBlowDetection } from '../hooks/useBlowDetection'
 
 export function CakeScene({ readyToBlow, onReady, onBlown }) {
   const [blown, setBlown] = useState(false)
   const [showFallback, setShowFallback] = useState(false)
   const [wishPhase, setWishPhase] = useState('idle')
-  const [wish, setWish] = useState('')
   const wishTimer = useRef(0)
 
   const finish = useCallback(() => {
     if (blown) return
     setBlown(true)
-    window.setTimeout(onBlown, 1050)
+    wishTimer.current = window.setTimeout(onBlown, 1600)
   }, [blown, onBlown])
 
   const microphone = useBlowDetection(finish)
@@ -28,18 +28,6 @@ export function CakeScene({ readyToBlow, onReady, onBlown }) {
 
   useEffect(() => () => window.clearTimeout(wishTimer.current), [])
 
-  const sendWish = (event) => {
-    event.preventDefault()
-    if (!wish.trim() || wishPhase === 'sending') return
-    setWishPhase('sending')
-    wishTimer.current = window.setTimeout(() => {
-      setWishPhase('sent')
-      onReady()
-    }, 3650)
-  }
-
-  const sending = wishPhase === 'sending'
-
   return <section className="cinematic-scene cake-scene" aria-labelledby="cake-title">
     <div className="cake-spotlight" aria-hidden="true" />
     <motion.div className="cake-copy" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
@@ -49,86 +37,19 @@ export function CakeScene({ readyToBlow, onReady, onBlown }) {
 
     <Cake blown={blown} />
 
-    <MotionConfig reducedMotion="never">
-      <AnimatePresence mode="wait">
-        {!readyToBlow && wishPhase === 'idle' && <motion.button
-          key="wish-button"
-          className="primary-action cake-ready wish-open-button"
-          type="button"
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -8 }}
-          onClick={() => setWishPhase('writing')}
-        >Your wishes</motion.button>}
+    <AnimatePresence>
+      {!readyToBlow && wishPhase === 'idle' && <motion.button key="wish-button" className="primary-action cake-ready wish-open-button" type="button" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} onClick={() => setWishPhase('writing')}>Your wishes <span aria-hidden="true">✧</span></motion.button>}
+      {!readyToBlow && wishPhase === 'writing' && <WishPaper key="paper" onClose={() => { setWishPhase('idle'); requestAnimationFrame(() => document.querySelector('.wish-open-button')?.focus()) }} onSent={() => { setWishPhase('sent'); onReady() }} />}
+    </AnimatePresence>
 
-        {!readyToBlow && ['writing', 'sending'].includes(wishPhase) && <motion.form
-          key="wish-paper"
-          className={`wish-paper${sending ? ' is-sending' : ''}`}
-          initial={{ opacity: 0, y: 72, scale: .78, rotateX: -68, rotateZ: -4, transformPerspective: 900 }}
-          animate={sending ? {
-            opacity: [1, 1, 1, 0],
-            scaleX: [1, .96, .72, .68],
-            scaleY: [1, .62, .1, .08],
-            y: [0, -5, -18, -22],
-            rotateX: [0, 48, 86, 88],
-            rotateZ: [-1.5, -1, 2, 3],
-          } : { opacity: 1, y: 0, scale: 1, rotateX: 0, rotateZ: -1.5, transformPerspective: 900 }}
-          exit={{ opacity: 0 }}
-          transition={sending
-            ? { duration: .78, times: [0, .34, .8, 1], ease: [0.22, 1, 0.36, 1] }
-            : { duration: .72, ease: [0.22, 1, 0.36, 1] }}
-          onSubmit={sendWish}
-        >
-          <label htmlFor="birthday-wish">Điều ước của bạn</label>
-          <textarea id="birthday-wish" value={wish} onChange={(event) => setWish(event.target.value)} placeholder="Viết một điều thật lòng…" maxLength={220} autoFocus disabled={sending} />
-          <button className="wish-send" type="submit" disabled={!wish.trim() || sending}>{sending ? 'Đang gửi lên trời…' : 'Gửi lên trời'}</button>
-        </motion.form>}
-      </AnimatePresence>
-
-      <AnimatePresence>
-        {sending && <motion.div
-          className="wish-paper-plane"
-          initial={{ opacity: 0, scale: .78, x: 0, y: -24, rotateZ: -4 }}
-          animate={{
-            opacity: 1,
-            scale: .58,
-            x: '24vw',
-            y: '-32vh',
-            rotateZ: -18,
-          }}
-          exit={{ opacity: 1 }}
-          transition={{
-            opacity: { delay: .62, duration: .12 },
-            x: { delay: .68, duration: 2.38, ease: [0.16, 1, 0.3, 1] },
-            y: { delay: .68, duration: 2.38, ease: [0.16, 1, 0.3, 1] },
-            scale: { delay: .68, duration: 2.38, ease: [0.16, 1, 0.3, 1] },
-            rotateZ: { delay: .68, duration: 2.38, ease: [0.16, 1, 0.3, 1] },
-          }}
-          aria-hidden="true"
-        />}
-        {sending && <motion.div
-          className="wish-flight-sparkles"
-          initial={{ opacity: 0, scale: .4 }}
-          animate={{ opacity: [0, 1, .75, 0], scale: [0, 1, 1.25, 1.6], y: [0, -14, -42, -86] }}
-          exit={{ opacity: 0 }}
-          transition={{ delay: .68, duration: 1.25, ease: 'easeOut' }}
-          aria-hidden="true"
-        >
-          {Array.from({ length: 9 }, (_, index) => <motion.i
-            key={index}
-            animate={{ x: (index - 4) * 13, y: -18 - Math.abs(index - 4) * 7, scale: [0, 1, 0] }}
-            transition={{ delay: .72 + index * .035, duration: .85, ease: 'easeOut' }}
-          />)}
-        </motion.div>}
-      </AnimatePresence>
-    </MotionConfig>
-
-    {readyToBlow && <motion.div className="blow-controls" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
+    {readyToBlow && <motion.div className="blow-controls" data-mic-status={microphone.status} data-media-error={microphone.errorCode} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
       {microphone.status === 'idle' && <button className="primary-action" type="button" onClick={microphone.start}><Mic /> Thổi nến</button>}
       {microphone.status === 'requesting' && <p>Đang xin quyền microphone…</p>}
+      {microphone.status === 'calibrating' && <p role="status">Đã kết nối mic, chờ một chút nhé…</p>}
       {microphone.status === 'listening' && <p className="listening"><i /> Đang lắng nghe hơi thổi…</p>}
-      {['denied', 'unsupported'].includes(microphone.status) && <p>Microphone không khả dụng — bạn vẫn có thể tiếp tục.</p>}
-      {(showFallback || ['denied', 'unsupported'].includes(microphone.status)) && !blown && <button className="secondary-action tap-to-blow" type="button" onClick={finish}><Wind /> Chạm để thổi nến</button>}
+      {['calibrating', 'listening'].includes(microphone.status) && <meter className="mic-level" min="0" max="1" value={microphone.level} aria-label="Mức âm thanh microphone" />}
+      {microphone.error && !blown && <><p role="alert">{microphone.error}</p><button className="primary-action" type="button" onClick={microphone.start}><Mic /> Thử lại microphone</button></>}
+      {(showFallback || microphone.error) && !blown && <button className="secondary-action tap-to-blow" type="button" onClick={() => { microphone.stop(); finish() }}><Wind /> Chạm để thổi nến</button>}
     </motion.div>}
   </section>
 }

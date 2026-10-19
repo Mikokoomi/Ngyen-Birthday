@@ -13,9 +13,10 @@ export function useAudioTranscript(audioRef, transcript) {
     const startTracking = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(track) }
     const stopTracking = () => { cancelAnimationFrame(frame); update() }
     const updateDuration = () => { if (Number.isFinite(audio.duration)) setDuration(audio.duration) }
+    updateDuration()
     audio.addEventListener('play', startTracking); audio.addEventListener('pause', stopTracking); audio.addEventListener('ended', stopTracking); audio.addEventListener('seeked', update); audio.addEventListener('loadedmetadata', updateDuration)
     return () => { cancelAnimationFrame(frame); audio.removeEventListener('play', startTracking); audio.removeEventListener('pause', stopTracking); audio.removeEventListener('ended', stopTracking); audio.removeEventListener('seeked', update); audio.removeEventListener('loadedmetadata', updateDuration) }
   }, [audioRef])
-  const found = transcript.findIndex(({ start, end }) => currentTime >= start && currentTime < end)
-  return { currentTime, duration, activeIndex: found < 0 ? 0 : found }
+  const found = transcript.findLastIndex(({ start }) => currentTime >= start)
+  return { currentTime, duration, activeIndex: Math.max(0, found) }
 }
