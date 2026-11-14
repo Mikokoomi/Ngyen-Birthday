@@ -1,4 +1,5 @@
-import { motion } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
+import { useId } from 'react'
 import { useExperienceMotion } from '../../hooks/useExperienceMotion'
 
 function Strawberry({ x, y, scale = 1, rotate = 0 }) {
@@ -10,10 +11,16 @@ function Strawberry({ x, y, scale = 1, rotate = 0 }) {
   </g>
 }
 
-export function Cake({ blown = false }) {
+export function Cake({ blown = false, reveal = false, onRevealed }) {
   const reduced = useExperienceMotion()
+  const clip = useId().replace(/:/g,'')
   return <div className={`cake illustrated-cake${blown ? ' is-blown' : ''}`} role="img" aria-label={blown ? 'Bánh kem dâu hồng với nến đã tắt' : 'Bánh kem dâu hồng với nến đang cháy'}>
     <svg viewBox="0 0 400 380" aria-hidden="true">
+      <defs>
+        <clipPath id={`${clip}-body`}><motion.rect x="0" width="400" initial={{y:reveal?380:0,height:reveal?0:380}} animate={{y:0,height:380}} transition={{delay:reveal&&!reduced?.95:0,duration:reduced?.1:1.15,ease:[.22,1,.36,1]}} onAnimationComplete={onRevealed} /></clipPath>
+        <clipPath id={`${clip}-candle`}><motion.rect x="180" width="40" initial={{y:reveal?166:65,height:reveal?0:105}} animate={{y:65,height:105}} transition={{delay:reveal&&!reduced?.4:0,duration:reduced?.1:.65}} /></clipPath>
+      </defs>
+      <g clipPath={`url(#${clip}-body)`}>
       <ellipse cx="200" cy="347" rx="151" ry="12" fill="#eaa0ae" opacity=".1" />
       <g stroke="#744451" strokeWidth="2.5" strokeLinejoin="round">
         <path d="M49 207H351V298C351 346 49 346 49 298Z" fill="#ffcda2" />
@@ -29,14 +36,17 @@ export function Cake({ blown = false }) {
       <Strawberry x={162} y={108} scale={.67} rotate={-18} />
       <Strawberry x={237} y={114} scale={.64} rotate={17} />
       <ellipse cx="200" cy="163" rx="12" ry="5" fill="#edc5b7" />
+      </g>
+      <g clipPath={`url(#${clip}-candle)`}>
       <rect x="193" y="81" width="14" height="84" rx="4" fill="#fff4dd" stroke="#885762" strokeWidth="2" />
       {[93,113,133,153].map(y => <path key={y} d={`M194 ${y}l12-7v8l-12 7Z`} fill="#f1a1b5" />)}
       <path d="M200 81V71" stroke="#68484b" strokeWidth="2.5" strokeLinecap="round" />
-      {!blown && <motion.g className="illustrated-flame" style={{ transformOrigin: '200px 73px' }} animate={reduced ? {} : { scaleX: [1,.86,1.07,1], scaleY: [1,1.1,.96,1], rotate: [-2,2,-1,-2] }} transition={{ duration: 1.1, repeat: Infinity, ease: 'easeInOut' }}>
+      </g>
+      <AnimatePresence>{!blown && <motion.g className="illustrated-flame" style={{ transformOrigin: '200px 73px' }} animate={reduced ? {} : { scaleX: [1,.86,1.07,1], scaleY: [1,1.1,.96,1], rotate: [-2,2,-1,-2] }} transition={{ duration: 1.1, repeat: Infinity, ease: 'easeInOut' }} exit={{scaleX:1.2,scaleY:0,rotate:8,opacity:0,transition:{duration:reduced?.15:.45,repeat:0}}}>
         <ellipse cx="200" cy="57" rx="24" ry="29" fill="#ffd797" opacity=".06" />
         <path d="M200 29C204 43 217 50 211 65C207 78 189 76 188 62C186 50 196 44 200 29Z" fill="#ffc26f" />
         <path d="M200 48C201 57 208 60 204 68C200 76 193 69 195 63Z" fill="#fff4c5" />
-      </motion.g>}
+      </motion.g>}</AnimatePresence>
       {blown && <path className="illustrated-smoke" d="M200 68q-14-14 0-27t0-23" fill="none" stroke="#e8d7da" strokeWidth="3" strokeLinecap="round" />}
     </svg>
   </div>

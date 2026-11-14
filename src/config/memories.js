@@ -1,11 +1,16 @@
-const memoryImage = (index) => `/memories/${String(index).padStart(2, '0')}.svg`
+import { constellationPoints } from './constellation.js'
 
-export const memories = [
-  { id: 1, image: memoryImage(1), caption: 'Một ngày rất đỗi bình thường, nhưng đáng nhớ.', position: { x: 0.22, y: 0.33 } },
-  { id: 2, image: memoryImage(2), caption: 'Có những nụ cười làm thời gian chậm lại.', position: { x: 0.36, y: 0.23 } },
-  { id: 3, image: memoryImage(3), caption: 'Một góc quen, một câu chuyện cũ.', position: { x: 0.49, y: 0.37 } },
-  { id: 4, image: memoryImage(4), caption: 'Những điều nhỏ bé vẫn luôn ở đây.', position: { x: 0.61, y: 0.28 } },
-  { id: 5, image: memoryImage(5), caption: 'Ánh sáng của một ngày mình muốn giữ lại.', position: { x: 0.72, y: 0.43 } },
-  { id: 6, image: memoryImage(6), caption: 'Một khoảnh khắc chỉ cần nhớ là đã thấy vui.', position: { x: 0.57, y: 0.57 } },
-  { id: 7, image: memoryImage(7), caption: 'Và rồi, những ký ức tìm thấy nhau.', position: { x: 0.39, y: 0.58 } },
+const memoryContent = [
+  { id: 1, title: '19/3', image: '/memories/19-3.png', orientation: 'portrait', caption: 'Lần gặp lại Ngyn sau 3 năm nèeee' },
+  { id: 2, title: '5/4', image: '/memories/5-4.png', orientation: 'portrait', caption: 'Mtuan make xong Ngyen có em gái luon' },
+  { id: 3, title: '26/4', image: '/memories/26-4.png', orientation: 'landscape', caption: 'Được cả mẫu ảnh guide cách chụp hình' },
+  { id: 4, title: '17/6', image: '/memories/17-6-couple.png', images: ['/memories/17-6-couple.png', '/memories/17-6-2.png'], orientation: 'portrait', caption: 'Nhớ uống nước đủ nhóo' },
+  { id: 5, title: '6/8', image: '/memories/6-8.png', orientation: 'portrait', caption: 'Sinh nhật mtuan part 1' },
+  { id: 6, title: '19/8', image: '/memories/19-8.png', orientation: 'portrait', caption: 'Sinh nhật mtuan part 2' },
 ]
+
+// Use the same coordinates as the final map instead of maintaining two layouts.
+export const memories = memoryContent.map((memory, index) => ({
+  ...memory,
+  position: { x: constellationPoints[index].x, y: constellationPoints[index].y },
+}))

@@ -5,7 +5,7 @@
 .cinematic-scene { --gold: #efc5ab; --amber: #efacc1; --ivory: #fff1e8; }
 .scene-kicker { color: #d4a4b3; letter-spacing: .24em; }
 .intro-scene, .ending-scene { background: radial-gradient(ellipse at 50% 40%, #292033 0, #131421 40%, #080b12 80%); }
-.intro-copy h1 { font-family: var(--handwriting); font-size: clamp(25px, 6vw, 38px); line-height: 1.65; max-width: 21ch; }
+.intro-copy h1 { font-family: var(--handwriting); font-size: clamp(25px, 6vw, 38px); line-height: 1.65; max-width: 21ch; white-space: pre-line; }
 .intro-copy > p, .envelope-hint { font-size: 12px; letter-spacing: .06em; color: #c0a7b4; }
 .primary-action { border: 1px solid #e8aabe; background: #ebafbf; color: #432e3d; border-radius: 100px; min-height: 48px; padding: 13px 25px; box-shadow: 0 7px 22px #e88aa916; font-weight: 500; }
 .secondary-action { min-height: 44px; border-color: #d5a3b34a; border-radius: 100px; }
@@ -19,13 +19,29 @@ button:active:not(:disabled) { translate: 0 1px; }
 .memory-star .chibi-star { width: 48px; height: 48px; }
 .memory-star { animation: none; }
 .memory-story { width: min(100%, 620px); }
+.memory-scene { padding-bottom:calc(112px + env(safe-area-inset-bottom)); }
+.memory-navigation { position:absolute; z-index:5; bottom:calc(44px + env(safe-area-inset-bottom)); left:calc(16px + env(safe-area-inset-left)); right:calc(16px + env(safe-area-inset-right)); display:flex; justify-content:center; gap:20px; pointer-events:none; }
+.memory-arrow { display:grid; place-items:center; width:46px; height:46px; border:1px solid #d5a3b34a; border-radius:50%; background:#111723b3; color:#f0d4d9; cursor:pointer; pointer-events:auto; touch-action:manipulation; }
+.memory-arrow:disabled { opacity:.28; cursor:default; }
+.memory-arrow svg { width:21px; height:21px; }
 .memory-star-stage { will-change: auto; }
-.memory-star-stage.is-opened { will-change: transform; }
 .missing-star .chibi-star { width: 38px; height: 38px; }
-.constellation-scene.is-missing .missing-star .chibi-star { animation: chibi-curiosity 2.6s ease-in-out infinite; }
+.constellation-scene.is-awaiting-capture .missing-star .chibi-star { position:relative; width:44px; height:44px; filter:drop-shadow(0 0 9px #ffd68a99); animation:capture-star-beacon 1.65s ease-in-out infinite; }
 .missing-star::before { display: none; }
+.constellation-scene.is-awaiting-capture .missing-star::before { display:block; left:50%; top:50%; margin:-38px; width:76px; height:76px; border:0; border-radius:50%; background:radial-gradient(circle,#ffcf8166,transparent 68%); pointer-events:none; animation:capture-star-halo 1.65s ease-in-out infinite; }
 .constellation-star:not(.missing-star) { width: 10px; height: 10px; background: #ffe1bb; clip-path: polygon(50% 0,65% 33%,100% 45%,73% 67%,80% 100%,50% 81%,20% 100%,27% 65%,0 43%,35% 33%); }
+.archer-constellation .constellation-camera { width:min(90vw,76dvh,620px); aspect-ratio:1; }
+.archer-constellation .archer-stroke { fill:none; stroke:#dfc793; stroke-width:.3; stroke-linecap:round; stroke-linejoin:round; }
+.archer-constellation .archer-detail { stroke:#c2d6ed; stroke-width:.23; }
+.archer-constellation .archer-detail--faint { stroke-width:.17; }
+.archer-constellation .constellation-star.support-star { width:4px; height:4px; clip-path:none; border-radius:50%; background:#efd7a3; box-shadow:0 0 5px #e2c58b33; }
+.archer-constellation .constellation-complete-copy { bottom:calc(6% + env(safe-area-inset-bottom)); }
 .memory-photo img { border: 7px solid #f5e9dc; border-bottom-width: 23px; border-radius: 4px; box-shadow: 0 18px 38px #0005; }
+.memory-scene .memory-photo img { max-height:min(52dvh,calc(100dvh - 280px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),520px); }
+.memory-photo img.memory-portrait { width:auto; max-width:100%; height:auto; aspect-ratio:auto; object-fit:contain; }
+.memory-photo img.memory-landscape { width:100%; height:auto; aspect-ratio:auto; object-fit:contain; }
+.memory-photo-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center; gap:12px; width:100%; }
+.memory-photo-pair img { width:100%; height:auto; aspect-ratio:auto; object-fit:contain; }
 .memory-photo > p { font-family: var(--handwriting); color: #f0d4d9; font-size: 15px; }
 .memory-progress { gap: 9px; }
 .memory-progress i { width: 5px; height: 5px; }
@@ -33,10 +49,12 @@ button:active:not(:disabled) { translate: 0 1px; }
 .birthday-reveal { background: radial-gradient(ellipse at 50% 50%, #5c334a50, transparent 60%), #0a0d15; }
 .birthday-reveal p { color: #f0bbcf; font-family: var(--handwriting); font-size: clamp(22px, 6vw, 34px); }
 .birthday-reveal h1 { color: #fff0e6; }
+.birthday-date { margin:0 0 18px; color:#f2d2b8; font:400 clamp(62px,16vw,96px)/1.1 Georgia,'Times New Roman',serif; letter-spacing:.025em; font-variant-numeric:lining-nums; white-space:nowrap; }
 .birthday-ornament { display: block; margin-bottom: 20px; color: #edc5b4; font: 34px Georgia,serif; }
 .birthday-underline { width: 70px; height: 1px; margin: 24px auto 0; background: linear-gradient(90deg,transparent,#edb5c8,transparent); }
 .camera-shell h2, .cake-copy h2, .letter-focus h2, .ending-scene p { font-family: var(--handwriting); font-weight: 400; }
 .camera-viewport { border-color: #eab0c15c; border-radius: 32px 32px 12px 12px; }
+.camera-scene .action-row { width:min(100%,315px); display:flex; justify-content:center; gap:12px; }
 .capture-review-button.is-keep { background: #ba7f96; border-color: #efc4d2; }
 .cake-scene { overflow: hidden; background: radial-gradient(ellipse at 50% 62%, #6f35453b, transparent 52%), #100e19; }
 .cake-copy h2 { font-size: clamp(28px, 7vw, 42px); color: #ffe7e6; }
@@ -103,14 +121,20 @@ button:active:not(:disabled) { translate: 0 1px; }
 .letter-playback-row > span { color: #cba8b8; font-size: 10px; font-variant-numeric: tabular-nums; }
 .letter-playback > p { color: #cba8b8; font-size: 12px; }
 .letter-playback .sync-note { font-size: 10px; }
+.letter-playback .letter-next { display:grid; place-items:center; width:48px; height:48px; padding:0; margin:12px auto 0; border:1px solid #d5a3b34a; border-radius:50%; }
+.letter-next svg { width:22px; height:22px; }
 .envelope-hint { margin: 22px 0 0; }
 @keyframes chibi-float { 0%,100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-9px) rotate(5deg); } }
 @keyframes chibi-curiosity { 0%,100% { opacity: .8; transform: translateY(0) rotate(-4deg) scale(.98); } 28% { opacity: 1; transform: translateY(-12px) rotate(5deg) scale(1.08); } 52% { opacity: .85; transform: translateY(0) rotate(-3deg) scale(1); } 74% { opacity: 1; transform: translateY(-7px) rotate(3deg) scale(1.04); } }
 @keyframes chibi-curiosity-gentle { 0%,100% { opacity: .8; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-5px); } }
+@keyframes capture-star-beacon { 0%,100% { opacity:.4; transform:translateY(0) scale(.94); } 45% { opacity:1; transform:translateY(-7px) scale(1.2); } 70% { opacity:.72; transform:translateY(-2px) scale(1.03); } }
+@keyframes capture-star-halo { 0%,100% { opacity:.25; transform:scale(.75); } 45% { opacity:1; transform:scale(1.18); } }
+@keyframes capture-star-beacon-gentle { 0%,100% { opacity:.4; } 50% { opacity:1; } }
 @keyframes illustrated-smoke { from { opacity: .5; } to { opacity: 0; transform: translate(8px,-32px) scale(1.3); } }
 @media (max-height: 700px) { .cake.illustrated-cake { width: min(84vw,340px); margin-top: 15px; }.letter-focus { padding-block: 5px; }.letter-focus h2 { margin-bottom: 12px; }.cake-ready { bottom: calc(5% + env(safe-area-inset-bottom)); } }
 @media (max-height: 500px) { .wish-writing { padding-block: 14px; }.stationery-mark,.wish-writing .paper-eyebrow { display: none; }.wish-writing label { margin: 8px 0; }.wish-writing textarea { height: 100px; }.letter-scene { place-items: start center; } }
 @media (prefers-reduced-motion: reduce) {
   .intro-star,.illustrated-smoke { animation: none !important; }
-  .constellation-scene.is-missing .missing-star .chibi-star { animation: chibi-curiosity-gentle 2.8s ease-in-out infinite !important; animation-duration: 2.8s !important; }
+  .constellation-scene.is-awaiting-capture .missing-star .chibi-star { animation:capture-star-beacon-gentle 2s ease-in-out infinite!important; }
+  .constellation-scene.is-awaiting-capture .missing-star::before { animation:none!important; transform:none; opacity:.7; }
 }

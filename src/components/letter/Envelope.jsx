@@ -22,7 +22,7 @@ export function Envelope({ open = false, text = '', writing = false, onRevealed 
     if (message && followText.current) message.scrollTop = message.scrollHeight
   }, [text])
   return <div className={`envelope keepsake-envelope${open ? ' is-open' : ''}`}>
-    {!shellGone && <motion.div className="envelope-shell" animate={open ? { y: reduced ? 0 : 115, rotate: reduced ? 0 : 9, opacity: 0 } : { y: 0, rotate: -5, opacity: 1 }} transition={{ delay: open ? 1.05 : 0, duration: .75, ease: [.4,0,.2,1] }} onAnimationComplete={() => { if (open) setShellGone(true) }} aria-hidden="true">
+    {!shellGone && <motion.div className="envelope-shell" animate={open ? { y: reduced ? 0 : window.innerHeight, rotate: reduced ? 0 : 9, opacity: reduced ? 0 : 1 } : { y: 0, rotate: -5, opacity: 1 }} transition={{ delay: open ? (reduced?0:.65) : 0, duration: reduced?.15:.65, ease: [.4,0,.2,1] }} onAnimationComplete={() => { if (open) setShellGone(true) }} aria-hidden="true">
       <div className="envelope-back" />
       <motion.div className="envelope-flap" animate={{ rotateX: open ? 180 : 0 }} transition={{ duration: reduced ? .1 : .65, ease: [.45,0,.2,1] }} />
       <div className="envelope-body" />
@@ -30,8 +30,8 @@ export function Envelope({ open = false, text = '', writing = false, onRevealed 
       <span className="envelope-address">for {birthdayConfig.name}</span>
     </motion.div>}
     {open && shellGone && <motion.article className="letter-paper keepsake-paper"
-      initial={{ y: reduced ? 0 : 52, opacity: 0, scale: reduced ? 1 : .92, rotate: reduced ? -1 : -5 }}
-      animate={{ y: 0, opacity: 1, scale: 1, rotate: -1 }}
+      initial={{ y: reduced ? 0 : 80, clipPath: reduced?'inset(0% 0% 0% 0%)':'inset(100% 0% 0% 0%)', rotate: -1 }}
+      animate={{ y: 0, clipPath:'inset(0% 0% 0% 0%)', rotate: -1 }}
       transition={{ duration: reduced ? .15 : .85, ease: [.22,1,.36,1] }}
       onAnimationComplete={() => { if (open) setPaperSettled(true) }}>
       <span className="paper-eyebrow">A LETTER FROM THE HEART</span>

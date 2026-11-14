@@ -4,52 +4,54 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Cake } from '../components/cake/Cake'
 import { birthdayConfig } from '../config/birthdayConfig'
 import { WishPaper } from '../components/letter/WishPaper'
+import { LetterScene } from '../components/letter/LetterScene'
 import { useBlowDetection } from '../hooks/useBlowDetection'
+import { useExperienceMotion } from '../hooks/useExperienceMotion'
+import { useStageSize } from '../hooks/useStageSize'
+import { cakePlacement } from '../lib/storyGeometry'
+import { sendKeepsake } from '../lib/sendKeepsake'
 
-export function CakeScene({ readyToBlow, onReady, onBlown }) {
-  const [blown, setBlown] = useState(false)
-  const [showFallback, setShowFallback] = useState(false)
-  const [wishPhase, setWishPhase] = useState('idle')
-  const wishTimer = useRef(0)
-
+export function CakeScene({ capturedImage, readyToBlow, onReady, onBlown, reveal = false, letterState, onOpenLetter, onListen, onComplete, onRestart }) {
+  const [blown,setBlown] = useState(!!letterState)
+  const [revealed,setRevealed] = useState(!reveal)
+  const [showFallback,setShowFallback] = useState(false)
+  const [wishPhase,setWishPhase] = useState('idle')
+  const timer = useRef(0)
+  const extinguished = useRef(!!letterState)
+  const [stage,size] = useStageSize()
+  const placement = cakePlacement(size.width,size.height)
+  const reduced = useExperienceMotion()
+  const letterOpen = letterState && letterState !== 'LETTER_READY'
   const finish = useCallback(() => {
-    if (blown) return
-    setBlown(true)
-    wishTimer.current = window.setTimeout(onBlown, 1600)
-  }, [blown, onBlown])
-
-  const microphone = useBlowDetection(finish)
-
+    if(extinguished.current) return
+    extinguished.current=true; setBlown(true)
+    timer.current=setTimeout(onBlown,1100)
+  },[onBlown])
+  const microphone=useBlowDetection(finish)
   useEffect(() => {
-    if (!readyToBlow) return undefined
-    const timer = setTimeout(() => setShowFallback(true), 5500)
-    return () => clearTimeout(timer)
-  }, [readyToBlow])
+    if(!readyToBlow) return
+    const fallback=setTimeout(() => setShowFallback(true),5500)
+    return () => clearTimeout(fallback)
+  },[readyToBlow])
+  useEffect(() => () => clearTimeout(timer.current),[])
 
-  useEffect(() => () => window.clearTimeout(wishTimer.current), [])
-
-  return <section className="cinematic-scene cake-scene" aria-labelledby="cake-title">
+  return <section ref={stage} className="cinematic-scene cake-scene story-cake-stage" style={{'--cake-top':`${placement.top}px`,'--cake-size':`${placement.size}px`}} aria-label="Điều ước và lời nhắn sinh nhật">
     <div className="cake-spotlight" aria-hidden="true" />
-    <motion.div className="cake-copy" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-      <p className="scene-kicker">Một điều ước</p>
-      <h2 id="cake-title">{readyToBlow ? birthdayConfig.cakeBlowText : birthdayConfig.cakeWishText}</h2>
-    </motion.div>
-
-    <Cake blown={blown} />
-
+    {!letterState && <motion.div className="cake-copy" initial={{opacity:0}} animate={{opacity:revealed?1:0}}><p className="scene-kicker">Một điều ước</p><h2 id="cake-title">{readyToBlow?birthdayConfig.cakeBlowText:birthdayConfig.cakeWishText}</h2></motion.div>}
+    <motion.div className="story-cake-object" style={{width:placement.size,top:placement.top,marginLeft:-placement.size/2}} animate={{x:0,y:0,scale:1,opacity:letterOpen?.12:1}} transition={{duration:reduced?.2:1,ease:[.22,1,.36,1]}}><Cake blown={blown} reveal={reveal} onRevealed={() => setRevealed(true)} /></motion.div>
     <AnimatePresence>
-      {!readyToBlow && wishPhase === 'idle' && <motion.button key="wish-button" className="primary-action cake-ready wish-open-button" type="button" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} onClick={() => setWishPhase('writing')}>Your wishes <span aria-hidden="true">✧</span></motion.button>}
-      {!readyToBlow && wishPhase === 'writing' && <WishPaper key="paper" onClose={() => { setWishPhase('idle'); requestAnimationFrame(() => document.querySelector('.wish-open-button')?.focus()) }} onSent={() => { setWishPhase('sent'); onReady() }} />}
+      {!letterState && revealed && !readyToBlow && wishPhase==='idle' && <motion.div key="wish-button" className="cake-action-anchor" initial={{y:12}} animate={{y:0}} exit={{opacity:0}}><button className="primary-action cake-ready wish-open-button" type="button" onClick={() => setWishPhase('writing')}>Your wishes <span aria-hidden="true">✧</span></button></motion.div>}
+      {!letterState && !readyToBlow && wishPhase==='writing' && <WishPaper key="paper" onSubmitWish={wish => sendKeepsake(wish,capturedImage)} onClose={() => {setWishPhase('idle');requestAnimationFrame(() => document.querySelector('.wish-open-button')?.focus())}} onSent={() => {setWishPhase('sent');onReady()}} />}
     </AnimatePresence>
-
-    {readyToBlow && <motion.div className="blow-controls" data-mic-status={microphone.status} data-media-error={microphone.errorCode} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-      {microphone.status === 'idle' && <button className="primary-action" type="button" onClick={microphone.start}><Mic /> Thổi nến</button>}
-      {microphone.status === 'requesting' && <p>Đang xin quyền microphone…</p>}
-      {microphone.status === 'calibrating' && <p role="status">Đã kết nối mic, chờ một chút nhé…</p>}
-      {microphone.status === 'listening' && <p className="listening"><i /> Đang lắng nghe hơi thổi…</p>}
-      {['calibrating', 'listening'].includes(microphone.status) && <meter className="mic-level" min="0" max="1" value={microphone.level} aria-label="Mức âm thanh microphone" />}
-      {microphone.error && !blown && <><p role="alert">{microphone.error}</p><button className="primary-action" type="button" onClick={microphone.start}><Mic /> Thử lại microphone</button></>}
-      {(showFallback || microphone.error) && !blown && <button className="secondary-action tap-to-blow" type="button" onClick={() => { microphone.stop(); finish() }}><Wind /> Chạm để thổi nến</button>}
-    </motion.div>}
+    {!letterState && readyToBlow && !blown && <div className="blow-controls" data-mic-status={microphone.status} data-media-error={microphone.errorCode}>
+      {microphone.status==='idle' && <button className="primary-action" type="button" onClick={microphone.start}><Mic /> Thổi nến</button>}
+      {microphone.status==='requesting' && <p role="status">Đang xin quyền microphone…</p>}
+      {microphone.status==='calibrating' && <p role="status">Đã kết nối mic, chờ một chút nhé…</p>}
+      {microphone.status==='listening' && <p className="listening"><i /> Đang lắng nghe hơi thổi…</p>}
+      {['calibrating','listening'].includes(microphone.status) && <meter className="mic-level" min="0" max="1" value={microphone.level} aria-label="Mức âm thanh microphone" />}
+      {microphone.error && <><p role="alert">{microphone.error}</p><button className="primary-action" type="button" onClick={microphone.start}><Mic /> Thử lại microphone</button></>}
+      {(showFallback||microphone.error) && <button className="secondary-action tap-to-blow" type="button" onClick={() => {microphone.stop();finish()}}><Wind /> Chạm để thổi nến</button>}
+    </div>}
+    {letterState && <LetterScene open={letterOpen} ending={letterState==='ENDING'} onOpen={onOpenLetter} onListen={onListen} onComplete={onComplete} onRestart={onRestart} />}
   </section>
 }

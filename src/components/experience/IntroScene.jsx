@@ -1,8 +1,20 @@
-import { ChibiStar } from './ChibiStar'
+import { useState } from 'react'
 import { motion } from 'motion/react'
-import { birthdayConfig } from '../../config/birthdayConfig'
+import { ChibiStar } from './ChibiStar'
 import { NightSky } from './NightSky'
+import { birthdayConfig } from '../../config/birthdayConfig'
+import { useExperienceMotion } from '../../hooks/useExperienceMotion'
 
 export function IntroScene({ onContinue }) {
-  return <section className="cinematic-scene intro-scene" aria-labelledby="intro-title"><NightSky /><motion.div className="intro-copy" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1, duration: 1.4 }}><h1 id="intro-title">{birthdayConfig.introText}</h1><motion.button className="star-button intro-star" type="button" aria-label="Bắt đầu xem những ký ức" onClick={onContinue} initial={{ opacity: 0, scale: .55 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 2.4, duration: 1.2 }}><ChibiStar /></motion.button><motion.p initial={{ opacity: 0 }} animate={{ opacity: .58 }} transition={{ delay: 3.1 }}>Chạm vào ngôi sao</motion.p></motion.div></section>
+  const [leaving,setLeaving] = useState(false)
+  const reduced = useExperienceMotion()
+  return <section className="cinematic-scene intro-scene" aria-labelledby="intro-title"><NightSky />
+    <div className="intro-copy">
+      <motion.h1 id="intro-title" initial={{opacity:reduced?1:0}} animate={{opacity:leaving?0:1}} transition={{type:'tween',duration:reduced?.2:leaving?.65:1.4,ease:'easeInOut'}}>{birthdayConfig.introText}</motion.h1>
+      <motion.div className="intro-guide" animate={{scale:leaving?(reduced?.9:.12):1,y:leaving&&!reduced?-100:0}} transition={{duration:reduced?.2:.75,ease:[.45,0,.2,1]}} onAnimationComplete={() => {if(leaving) onContinue()}}>
+        <button className="star-button intro-star" type="button" disabled={leaving} aria-label="Bắt đầu xem những ký ức" onClick={() => setLeaving(true)}><ChibiStar /></button>
+      </motion.div>
+      <motion.p animate={{opacity:leaving?0:.58}}>Chạm vào ngôi sao</motion.p>
+    </div>
+  </section>
 }

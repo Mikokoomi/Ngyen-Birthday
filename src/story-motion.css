@@ -1,0 +1,51 @@
+/* One sky, with object-led handoffs instead of a global fade on every scene. */
+.motion-story { position:relative; isolation:isolate; overflow-x:clip; background:radial-gradient(ellipse at 50% 42%,#222035 0,#0c1320 46%,#05080f 90%); }
+.motion-story > .night-sky { position:fixed; z-index:0; }
+.motion-story .cinematic-scene { background:transparent; }
+.motion-story .cinematic-scene > .night-sky { display:none; }
+.motion-story > :not(.night-sky):not(.sr-only) { position:relative; z-index:1; }
+.album-scene .album-story { max-height:none; }
+.album-window { width:100%; display:grid; overflow:hidden; }
+.album-page { grid-area:1 / 1; align-content:start; height:calc(min(52dvh,100dvh - 280px,520px) + 65px); }
+.album-page > img,.album-page .memory-photo-pair { align-self:center; }
+.album-page > p { align-self:start; }
+.album-scene .memory-photo-pair { height:min(52dvh,calc(100dvh - 280px),520px); }
+.album-scene .memory-photo-pair img { max-height:100%; }
+.memory-sky-flight { position:fixed; z-index:10; left:0; top:0; overflow:hidden; pointer-events:none; transform-origin:center; }
+.memory-sky-flight img { width:100%; height:100%; object-fit:cover; }
+.sky-chapter { position:relative; height:100dvh; min-height:480px; overflow:hidden; }
+.sky-map-host { position:absolute; inset:0; }
+.sky-map-host .constellation-scene { height:100%; min-height:100%; }
+.sky-camera-overlay { position:absolute; z-index:5; inset:0; overflow-y:auto; background:#090f1b; }
+.sky-photo-arrival { position:absolute; z-index:6; top:0; left:0; overflow:hidden; transform-origin:center; pointer-events:none; }
+.sky-photo-arrival img { width:100%; height:100%; object-fit:cover; }
+.sky-chapter .birthday-reveal { position:absolute; inset:0; z-index:3; }
+.sky-light { position:absolute; z-index:7; top:0; left:0; width:8px; height:8px; border-radius:50%; background:#ffe9be; box-shadow:0 0 12px #f5d49766; pointer-events:none; }
+.story-cake-stage { height:100dvh; min-height:560px; padding:0; display:block; overflow:hidden; }
+.story-cake-object { position:absolute; left:50%; transform-origin:center; }
+.story-cake-object .cake.illustrated-cake { width:100%; height:auto; margin:0; transform:none; }
+.story-cake-stage .cake-copy { left:18px; right:18px; top:calc(var(--cake-top) - 90px); }
+.cake-action-anchor { position:absolute; top:calc(var(--cake-top) + var(--cake-size) * .95 + 20px); left:0; right:0; display:flex; justify-content:center; }
+.story-cake-stage .cake-ready { position:static; transform:none; }
+.story-cake-stage .blow-controls { left:50%; width:min(90%,310px); transform:translateX(-50%); top:calc(var(--cake-top) + var(--cake-size) * .95 + 20px); bottom:auto; }
+.story-cake-stage .letter-scene { position:absolute; inset:0; min-height:100%; background:transparent; }
+.story-cake-stage .letter-scene:not(.is-open) .letter-focus { position:absolute; top:calc(var(--cake-top) + var(--cake-size) * .83); left:calc(50% - 28px); width:min(44vw,220px); padding:0; }
+.story-cake-stage .letter-scene:not(.is-open) .envelope-interaction { height:112px; transform:scale(.55); transform-origin:center top; }
+.story-cake-stage .letter-scene:not(.is-open) .keepsake-envelope { height:200px; }
+.story-cake-stage .letter-scene:not(.is-open) .envelope-shell { height:160px; }
+.story-cake-stage .letter-scene:not(.is-open) .keepsake-envelope { width:340px; left:50%; margin-left:-170px; }
+.story-cake-stage .letter-scene:not(.is-open) h2 { font-size:18px; margin-bottom:0; }
+.story-cake-stage .letter-scene:not(.is-open) .letter-footer { min-height:0; }
+.letter-leaf { position:relative; width:100%; transform-style:preserve-3d; }
+.letter-focus { perspective:1200px; }
+.letter-front,.letter-back { backface-visibility:hidden; -webkit-backface-visibility:hidden; }
+.letter-back { position:absolute; inset:0; transform:rotateY(180deg); border-radius:5px; background:linear-gradient(120deg,#fff7e9,#f8e5db); color:#694451; display:grid; place-items:center; padding:30px 20px; }
+.letter-back .ending-scene { min-height:0; padding:0; background:none; }
+.letter-back .ending-scene p { color:#694451; font:30px/1.6 var(--handwriting); }
+.letter-back .secondary-action { background:#ae7089; color:#fff5e7; }
+.wish-stage .wish-scrim { background:#070b1488; }
+.wish-flight-origin { transform-style:preserve-3d; }
+.wish-delivery-note,.wish-delivery-error { font:11px/1.5 system-ui,sans-serif; overflow-wrap:anywhere; margin:10px 0 0; }
+.wish-delivery-note { color:#88636d; }
+.wish-delivery-error { color:#9b244a; }
+@media(max-height:600px) { .story-cake-stage { overflow-y:auto; }.story-cake-stage .letter-scene { min-height:560px; } }

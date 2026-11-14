@@ -3,7 +3,7 @@ export function mediaProblem(cause, kind) {
   const problems = {
     InsecureContextError: ['insecure', `Hãy mở trang bằng HTTPS hoặc localhost để dùng ${label}.`],
     NotSupportedError: ['unsupported', `Trình duyệt này chưa hỗ trợ ${label}. Hãy mở trang trong trình duyệt hỗ trợ camera/mic.`],
-    NotAllowedError: ['denied', `Chưa được phép dùng ${label}. Hãy cho phép trong quyền của trang và quyền riêng tư của Windows, rồi thử lại.`],
+    NotAllowedError: ['denied', `Chưa được phép dùng ${label}. Hãy cho phép trong quyền của trang và quyền riêng tư của thiết bị, rồi thử lại.`],
     SecurityError: ['denied', `Trình duyệt đang chặn ${label}. Hãy kiểm tra quyền của trang rồi thử lại.`],
     NotFoundError: ['not-found', `Không tìm thấy ${label}. Kiểm tra thiết bị đã bật và được hệ điều hành nhận diện, rồi thử lại.`],
     NotReadableError: ['busy', `Không mở được ${label}. Thiết bị có thể đang bị ứng dụng khác giữ hoặc bị hệ điều hành chặn. Đóng ứng dụng đang dùng thiết bị rồi thử lại.`],
@@ -24,7 +24,12 @@ export async function requestMedia(kind, constraints, { secure = globalThis.isSe
   } catch (error) {
     // Only relax incompatible constraints, never retry a rejected permission.
     if (error.name !== 'OverconstrainedError') throw error
-    return devices.getUserMedia({ [kind]: true, [kind === 'video' ? 'audio' : 'video']: false })
+    // Relax size/exact constraints without dropping the selfie-camera preference.
+    // Desktop/legacy cameras may not expose a facing mode; ideal remains optional.
+    const facing = kind === 'video' && constraints?.facingMode
+    const preferredFacing = typeof facing === 'string' ? facing : facing?.ideal ?? facing?.exact
+    const fallback = preferredFacing ? { facingMode: { ideal: preferredFacing } } : true
+    return devices.getUserMedia({ [kind]: fallback, [kind === 'video' ? 'audio' : 'video']: false })
   }
 }
 

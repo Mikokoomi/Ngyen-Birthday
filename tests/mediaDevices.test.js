@@ -30,6 +30,27 @@ test('incompatible camera constraints fall back to a basic camera request', asyn
   assert.deepEqual(calls[1], { video: true, audio: false })
 })
 
+test('front-camera fallback keeps selfie preference while relaxing unsupported constraints', async () => {
+  const calls = []
+  const stream = { id: 'front-camera' }
+  const devices = { async getUserMedia(constraints) {
+    calls.push(constraints)
+    if (calls.length === 1) throw new DOMException('exact facing mode unsupported', 'OverconstrainedError')
+    return stream
+  } }
+  const video = { facingMode: { exact: 'user' }, width: { ideal: 720 }, height: { ideal: 960 } }
+  assert.equal(await requestMedia('video', video, { secure: true, devices }), stream)
+  assert.deepEqual(calls[0], { video, audio: false })
+  assert.deepEqual(calls[1], { video: { facingMode: { ideal: 'user' } }, audio: false })
+})
+
+test('camera permission denial never retries or silently selects another device', async () => {
+  let calls = 0
+  const devices = { async getUserMedia() { calls++; throw new DOMException('denied', 'NotAllowedError') } }
+  await assert.rejects(requestMedia('video', { facingMode: { exact: 'user' } }, { secure: true, devices }), { name: 'NotAllowedError' })
+  assert.equal(calls, 1)
+})
+
 test('permission rejection is surfaced once, and distinct device errors stay distinct', async () => {
   let calls = 0
   await assert.rejects(requestMedia('audio', true, { secure: true, devices: { async getUserMedia() { calls++; throw new DOMException('denied', 'NotAllowedError') } } }), { name: 'NotAllowedError' })

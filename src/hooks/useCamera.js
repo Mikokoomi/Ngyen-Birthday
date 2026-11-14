@@ -16,7 +16,7 @@ export function useCamera() {
     pendingRef.current = id
     setStatus('requesting'); setError(''); setErrorCode('')
     try {
-      const stream = await requestMedia('video', { facingMode: { ideal: 'user' }, width: { ideal: 720 }, height: { ideal: 960 } })
+      const stream = await requestMedia('video', { facingMode: { exact: 'user' }, width: { ideal: 720 }, height: { ideal: 960 } })
       if (!session.own(id, () => stream.getTracks().forEach(track => track.stop()))) return
       const video = videoRef.current
       if (!video) { session.stop(); return }
