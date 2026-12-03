@@ -6,9 +6,9 @@ export const birthdayConfig = {
   cameraPrompt: 'Một tấm nữa nhenn',
   birthdayTitle: 'Chúc mừng sinh nhật',
   birthdayDate: '27/11',
-  cakeWishText: 'Ước một điều đi.',
+  cakeWishText: 'make your wish',
   cakeBlowText: 'Mong điều ước sẽ tới nhanh',
-  letterHint: 'Còn một thứ nữa.',
+  letterHint: 'còn 1 cái này nè',
   letterTitle: 'And...',
   finalText: 'Happy Birthday, Ngọc Yến ✦',
   // Short sample normalized to PCM so playback and silence analysis share an

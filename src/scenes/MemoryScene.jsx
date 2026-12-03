@@ -2,7 +2,6 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { memories } from '../config/memories'
-import { constellationPointById } from '../config/constellation'
 import { ChibiStar } from '../components/experience/ChibiStar'
 import { NightSky } from '../components/experience/NightSky'
 import { useExperienceMotion } from '../hooks/useExperienceMotion'
@@ -48,7 +47,7 @@ export function MemoryScene({ index, collected, direction = 1, onCollected, onPr
       const image = frame.current.querySelector('img')
       const rect = image?.getBoundingClientRect()
       if (rect) {
-        setDeparture({ image: memories[index].image, rect: { x:rect.x,y:rect.y,width:rect.width,height:rect.height }, target:skyPlacement(size.width,size.height,constellationPointById[`M${index+1}`]) })
+        setDeparture({ image: memories[index].image, rect: { x:rect.x,y:rect.y,width:rect.width,height:rect.height }, target:skyPlacement(size.width,size.height,memories[index].position) })
         return
       }
     }

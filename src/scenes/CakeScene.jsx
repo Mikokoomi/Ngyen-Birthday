@@ -2,6 +2,7 @@ import { Mic, Wind } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Cake } from '../components/cake/Cake'
+import { CandleConfetti } from '../components/cake/CandleConfetti'
 import { birthdayConfig } from '../config/birthdayConfig'
 import { WishPaper } from '../components/letter/WishPaper'
 import { LetterScene } from '../components/letter/LetterScene'
@@ -11,12 +12,11 @@ import { useStageSize } from '../hooks/useStageSize'
 import { cakePlacement } from '../lib/storyGeometry'
 import { sendKeepsake } from '../lib/sendKeepsake'
 
-export function CakeScene({ capturedImage, readyToBlow, onReady, onBlown, reveal = false, letterState, onOpenLetter, onListen, onComplete, onRestart }) {
+export function CakeScene({ capturedImage, readyToBlow, onReady, onBlown, reveal = false, letterState, onOpenLetter, onComplete, onRestart }) {
   const [blown,setBlown] = useState(!!letterState)
   const [revealed,setRevealed] = useState(!reveal)
   const [showFallback,setShowFallback] = useState(false)
   const [wishPhase,setWishPhase] = useState('idle')
-  const timer = useRef(0)
   const extinguished = useRef(!!letterState)
   const [stage,size] = useStageSize()
   const placement = cakePlacement(size.width,size.height)
@@ -25,19 +25,17 @@ export function CakeScene({ capturedImage, readyToBlow, onReady, onBlown, reveal
   const finish = useCallback(() => {
     if(extinguished.current) return
     extinguished.current=true; setBlown(true)
-    timer.current=setTimeout(onBlown,1100)
-  },[onBlown])
+  },[])
   const microphone=useBlowDetection(finish)
   useEffect(() => {
     if(!readyToBlow) return
     const fallback=setTimeout(() => setShowFallback(true),5500)
     return () => clearTimeout(fallback)
   },[readyToBlow])
-  useEffect(() => () => clearTimeout(timer.current),[])
 
   return <section ref={stage} className="cinematic-scene cake-scene story-cake-stage" style={{'--cake-top':`${placement.top}px`,'--cake-size':`${placement.size}px`}} aria-label="Điều ước và lời nhắn sinh nhật">
     <div className="cake-spotlight" aria-hidden="true" />
-    {!letterState && <motion.div className="cake-copy" initial={{opacity:0}} animate={{opacity:revealed?1:0}}><p className="scene-kicker">Một điều ước</p><h2 id="cake-title">{readyToBlow?birthdayConfig.cakeBlowText:birthdayConfig.cakeWishText}</h2></motion.div>}
+    {!letterState && <motion.div className="cake-copy" initial={{opacity:0}} animate={{opacity:revealed&&!blown?1:0}}><p className="scene-kicker">Một điều ước</p><h2 id="cake-title">{readyToBlow?birthdayConfig.cakeBlowText:birthdayConfig.cakeWishText}</h2></motion.div>}
     <motion.div className="story-cake-object" style={{width:placement.size,top:placement.top,marginLeft:-placement.size/2}} animate={{x:0,y:0,scale:1,opacity:letterOpen?.12:1}} transition={{duration:reduced?.2:1,ease:[.22,1,.36,1]}}><Cake blown={blown} reveal={reveal} onRevealed={() => setRevealed(true)} /></motion.div>
     <AnimatePresence>
       {!letterState && revealed && !readyToBlow && wishPhase==='idle' && <motion.div key="wish-button" className="cake-action-anchor" initial={{y:12}} animate={{y:0}} exit={{opacity:0}}><button className="primary-action cake-ready wish-open-button" type="button" onClick={() => setWishPhase('writing')}>Your wishes <span aria-hidden="true">✧</span></button></motion.div>}
@@ -52,6 +50,7 @@ export function CakeScene({ capturedImage, readyToBlow, onReady, onBlown, reveal
       {microphone.error && <><p role="alert">{microphone.error}</p><button className="primary-action" type="button" onClick={microphone.start}><Mic /> Thử lại microphone</button></>}
       {(showFallback||microphone.error) && <button className="secondary-action tap-to-blow" type="button" onClick={() => {microphone.stop();finish()}}><Wind /> Chạm để thổi nến</button>}
     </div>}
-    {letterState && <LetterScene open={letterOpen} ending={letterState==='ENDING'} onOpen={onOpenLetter} onListen={onListen} onComplete={onComplete} onRestart={onRestart} />}
+    {readyToBlow && blown && !letterState && <CandleConfetti placement={placement} onComplete={onBlown} />}
+    {letterState && <LetterScene open={letterOpen} ending={letterState==='ENDING'} onOpen={onOpenLetter} onComplete={onComplete} onRestart={onRestart} />}
   </section>
 }

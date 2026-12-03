@@ -9,8 +9,8 @@ const memoryContent = [
   { id: 6, title: '19/8', image: '/memories/19-8.png', orientation: 'portrait', caption: 'Sinh nhật mtuan part 2' },
 ]
 
-// Use the same coordinates as the final map instead of maintaining two layouts.
+// Collected memories first land in the scattered star map.
 export const memories = memoryContent.map((memory, index) => ({
   ...memory,
-  position: { x: constellationPoints[index].x, y: constellationPoints[index].y },
+  position: constellationPoints[index].scattered,
 }))

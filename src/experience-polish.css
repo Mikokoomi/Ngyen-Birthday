@@ -134,7 +134,7 @@ button:active:not(:disabled) { translate: 0 1px; }
 @media (max-height: 700px) { .cake.illustrated-cake { width: min(84vw,340px); margin-top: 15px; }.letter-focus { padding-block: 5px; }.letter-focus h2 { margin-bottom: 12px; }.cake-ready { bottom: calc(5% + env(safe-area-inset-bottom)); } }
 @media (max-height: 500px) { .wish-writing { padding-block: 14px; }.stationery-mark,.wish-writing .paper-eyebrow { display: none; }.wish-writing label { margin: 8px 0; }.wish-writing textarea { height: 100px; }.letter-scene { place-items: start center; } }
 @media (prefers-reduced-motion: reduce) {
-  .intro-star,.illustrated-smoke { animation: none !important; }
-  .constellation-scene.is-awaiting-capture .missing-star .chibi-star { animation:capture-star-beacon-gentle 2s ease-in-out infinite!important; }
-  .constellation-scene.is-awaiting-capture .missing-star::before { animation:none!important; transform:none; opacity:.7; }
+  .intro-star:not(.full-motion *),.illustrated-smoke:not(.full-motion *) { animation: none !important; }
+  .constellation-scene:not(.full-motion *).is-awaiting-capture .missing-star .chibi-star { animation:capture-star-beacon-gentle 2s ease-in-out infinite!important; }
+  .constellation-scene:not(.full-motion *).is-awaiting-capture .missing-star::before { animation:none!important; transform:none; opacity:.7; }
 }

@@ -88,8 +88,7 @@ export function WishPaper({ onSent, onClose, onSubmitWish }) {
           <button className="wish-close" type="button" onClick={onClose} disabled={sending || submitting} aria-label="Đóng điều ước"><X size={18} /></button>
           <span className="stationery-mark" aria-hidden="true">✧</span>
           <label id="wish-label" htmlFor="birthday-wish">Gửi một điều ước…</label>
-          <textarea id="birthday-wish" value={wish} onChange={e => setWish(e.target.value)} placeholder="Mong rằng…" maxLength={220} disabled={sending || submitting} aria-describedby="wish-delivery-note" />
-          <p id="wish-delivery-note" className="wish-delivery-note">Ảnh kỷ niệm cuối và điều ước sẽ được gửi tới haminhtuan10805@gmail.com khi bạn bấm Gửi.</p>
+          <textarea id="birthday-wish" value={wish} onChange={e => setWish(e.target.value)} placeholder="Mong rằng…" maxLength={220} disabled={sending || submitting} />
           {error && <p className="wish-delivery-error" role="alert">{error}</p>}
           <div className="wish-footer"><span>{wish.length} / 220</span><button className="wish-send" type="submit" disabled={!wish.trim() || sending || submitting}>{submitting && !sending ? 'Đang gửi…' : 'Gửi'} <Send size={15} /></button></div>
         </motion.div>

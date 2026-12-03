@@ -21,7 +21,11 @@ export function Cake({ blown = false, reveal = false, onRevealed }) {
         <clipPath id={`${clip}-candle`}><motion.rect x="180" width="40" initial={{y:reveal?166:65,height:reveal?0:105}} animate={{y:65,height:105}} transition={{delay:reveal&&!reduced?.4:0,duration:reduced?.1:.65}} /></clipPath>
       </defs>
       <g clipPath={`url(#${clip}-body)`}>
-      <ellipse cx="200" cy="347" rx="151" ry="12" fill="#eaa0ae" opacity=".1" />
+      <ellipse cx="200" cy="352" rx="162" ry="7" fill="#21182c" opacity=".45" />
+      <path d="M19 325C24 361 376 361 381 325Z" fill="#a89acb" stroke="#68577f" strokeWidth="2" />
+      <ellipse cx="200" cy="325" rx="181" ry="21" fill="#eee4f7" stroke="#68577f" strokeWidth="2" />
+      <ellipse cx="200" cy="325" rx="165" ry="16" fill="#dacbe9" stroke="#fff6fc" strokeWidth="2" />
+      <ellipse cx="200" cy="326" rx="151" ry="13" fill="#765272" opacity=".34" />
       <g stroke="#744451" strokeWidth="2.5" strokeLinejoin="round">
         <path d="M49 207H351V298C351 346 49 346 49 298Z" fill="#ffcda2" />
         <path d="M50 247Q200 292 350 247V281Q200 328 50 281Z" fill="#fff2d9" />
